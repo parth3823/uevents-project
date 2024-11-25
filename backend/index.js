@@ -74,10 +74,18 @@ app.post('/register-event', async (req, res) => {
   } = req.body;
 
   // Verify Turnstile CAPTCHA
-  const isCaptchaValid = await verifyTurnstile(captchaToken);
+  // const isCaptchaValid = await verifyTurnstile(captchaToken);
+  const secret = "6Lepo4kqAAAAACmUMYNcBR09bXcUR3BDJH7bmEhC"
 
-  if (!isCaptchaValid) {
-    return res.status(400).send({ msg: 'CAPTCHA verification failed' });
+  const url = `https://www.google.com/recaptcha/api/siteverify?secret=${secret}&response=${captchaToken}`
+
+  console.log("url: " + url)
+
+  const response = await axios.post(url)
+
+  if (!response.data.success) {
+    console.log(JSON.stringify(response.data))
+    return res.status(200).json({ msg: "Invalid request" })
   }
 
   try {
