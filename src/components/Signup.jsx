@@ -11,7 +11,7 @@ function Signup() {
   });
 
   const navigate = useNavigate();
-  
+
   function handleInput(e) {
     setFormData({
       ...formData,
@@ -21,7 +21,7 @@ function Signup() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    
+
     try {
       const res = await fetch('http://localhost:4003/signup', {
         method: 'POST',
@@ -87,6 +87,69 @@ function Signup() {
                   onChange={handleInput}
                   required
                 />
+                {/* Start */}
+                <input
+                  type="text"
+                  name="name"
+                  onChange={handleInput}
+                  className="logininput"
+                  required
+                  placeholder='Name'
+                />
+
+                {/* <input
+                  type="email"
+                  name="email"
+                  onChange={handleInput}
+                  className="logininput"
+                  placeholder='Email'
+                  required
+                /> */}
+
+                <input
+                  type="tel"
+                  name="phoneNumber"
+                  onChange={handleInput}
+                  className="logininput"
+                  placeholder='Mobile Number'
+                  required
+                />
+
+                <input
+                  type="text"
+                  name="rollNumber"
+                  onChange={handleInput}
+                  className="logininput"
+                  placeholder='Roll Number'
+                  required
+                />
+
+                <select
+                  name="department"
+                  onChange={handleInput}
+                  className="registerSelect"
+                  placeholder="Select Department"
+                >
+                  <option value="CSE">CSE</option>
+                  <option value="CSE-AI">CSE-AI</option>
+                  <option value="Design">Design</option>
+                  <option value="Civil">Civil</option>
+                  <option value="Electrical">Electrical</option>
+                  <option value="B Pharma">B Pharma</option>
+                  <option value="Management">Management</option>
+                </select>
+
+                <input
+                  type="text"
+                  name="year"
+                  onChange={handleInput}
+                  className="logininput"
+                  placeholder='Year'
+                  required
+                />
+
+
+                {/* End */}
                 <button className="loginbutton" type="submit">
                   Sign Up
                 </button>

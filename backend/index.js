@@ -34,7 +34,10 @@ const verifyTurnstile = async (token) => {
 
 app.post('/login', async (req, res) => {
   const { username, password } = req.body;
+  console.log("username: " + username)
+  console.log("password: " + password)
   const user = await User.findOne({ name: username });
+  console.log("User: ", user);
 
   if (user) {
     if (user.password === password) {
@@ -83,6 +86,7 @@ app.post('/register-event', async (req, res) => {
 
   const response = await axios.post(url)
 
+  console.log("Response: ", response)  
   if (!response.data.success) {
     console.log(JSON.stringify(response.data))
     return res.status(200).json({ msg: "Invalid request" })
@@ -104,6 +108,7 @@ app.post('/register-event', async (req, res) => {
 
     res.status(201).send({ msg: 'Registration successful' });
   } catch (error) {
+    console.log("Error: ", error)
     res.status(500).send({ msg: 'Registration failed', error });
   }
 });

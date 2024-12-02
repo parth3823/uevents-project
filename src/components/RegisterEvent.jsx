@@ -39,21 +39,24 @@ const RegisterEvent = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      captchaRef.current.reset()
+      
       if (!recapchaValue) {
         alert('Please verify that you are not a robot');
         return;
       }
-      setFormData({ ...formData, captchaToken: recapchaValue })
+      // setFormData({ ...formData, captchaToken: recapchaValue })
       const response = await axios.post('http://localhost:4003/register-event', {
         ...formData,
+        captchaToken: recapchaValue
       });
+      // captchaRef.current.reset()
       alert(response.data.msg);
-      navigate("/login")
+      navigate("/")
 
     } catch (error) {
       alert('Registration failed! ' + error.response?.data?.msg || error.message);
     }
+    captchaRef.current.reset()
   };
 
   const onChange = (code) => {
