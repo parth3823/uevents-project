@@ -21,7 +21,7 @@ function Signup() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-
+    console.log(formData);
     try {
       const res = await fetch('http://localhost:4003/signup', {
         method: 'POST',
@@ -130,6 +130,7 @@ function Signup() {
                   className="registerSelect"
                   placeholder="Select Department"
                 >
+                  <option selected disabled value="0">Select Department</option>
                   <option value="CSE">CSE</option>
                   <option value="CSE-AI">CSE-AI</option>
                   <option value="Design">Design</option>
