@@ -25,3 +25,7 @@ dist-ssr
 node_modules
 1pic.jpeg
 2pic.jpeg
+
+# Archives (GitHub rejects files over 100 MB)
+*.zip
+uevents_project.zip

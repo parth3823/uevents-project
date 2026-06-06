@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+// import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Navbar from './Navbar';
 import './Login.css';
@@ -17,7 +18,7 @@ function Login() {
       [e.target.name]: e.target.value
     });
   }
-
+ 
   async function handleSubmit(e) {
     e.preventDefault();
     const res = await fetch('http://localhost:4003/login', {
@@ -55,7 +56,7 @@ function Login() {
                 <input type="password" id="password" placeholder='Password' className='logininput' name="password" required onChange={handleInput} />
                 <button className='loginbutton' type="submit">Login</button>
               </form>
-              <p className='loginp'>Don't have an account? <Link className='logina' to="/signup" id="signup-link">Sign up</Link></p>
+              <p className='loginp'>You are not having a account? <Link className='logina' to="/signup" id="signup-link">Sign up</Link></p>
             </div>
           </div>
         </section>

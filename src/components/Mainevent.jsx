@@ -13,7 +13,7 @@ const Mainevent = () => {
   const [selectedOption, setSelectedOption] = useState('upcoming');
   const upcomingEvents = [
     { 
-      title: 'Google Conference 2024', 
+      title: 'Google Conference 2025', 
       date: 'March 10, 2024', 
       description: 'A conference about the future of technology.', 
       imageUrl: p4 
